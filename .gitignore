@@ -1,0 +1,38 @@
+# Machine-specific settings and tools
+/config.json
+/config.local*.json
+/.tools/
+.env
+.env.*
+*.local
+*.log
+*.key
+*.pem
+
+# Local archives, device photos and renders
+/nvr-info/
+/foto/
+/photos/
+/sources/
+/HANDOFF.md
+/report.md
+*.jpg
+*.jpeg
+*.png
+!docs/images/monitor.jpg
+!docs/images/demo-*.png
+!docs/images/no-data-*.png
+*.mp4
+*.mkv
+
+# Python and editors
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.idea/
+.vscode/
+.DS_Store
