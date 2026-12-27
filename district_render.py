@@ -54,7 +54,7 @@ LABELS = {
         'borders': 'Границы: OCHA COD-AB',
         'city': 'Киев',
         'data': 'Данные',
-        'unlocated': 'Без привязки к карте:',
+        'unlocated': 'Не отображено тревог:',
         'notice': ('Не заменяет сирены', 'и официальные', 'оповещения'),
         'demo': ('ДЕМО', 'НЕ ТЕКУЩИЕ', 'ТРЕВОГИ'),
         'missing': 'НЕТ АКТУАЛЬНЫХ ДАННЫХ',
@@ -235,7 +235,8 @@ def paint_side_notes(draw, stamp, statuses, now, zone, demo, language='en'):
     label = '—' if stamp is None else stamp.astimezone(zone).strftime('%H:%M:%S')
     draw.text((x, 136), label, anchor='ra', font=font(31, True), fill='#E0E9F5')
     if statuses is not None and statuses.unlocated:
-        draw.text((x, 543), labels['unlocated'], anchor='ra', font=font(21), fill='#FFD9AB')
+        label_size = 20 if language == 'ru' else 21
+        draw.text((x, 543), labels['unlocated'], anchor='ra', font=font(label_size), fill='#FFD9AB')
         draw.text((x, 571), str(statuses.unlocated), anchor='ra', font=font(24, True), fill='#FFD9AB')
     for y, text in zip((623, 648, 673), labels['notice']):
         draw.text((x, y), text, anchor='ra', font=font(21), fill='#AAC0D9')
